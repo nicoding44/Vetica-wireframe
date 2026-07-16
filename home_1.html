@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Vética Jurídica — Wireframe Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #FFFAF8;
+  color: #0a0a0a;
+  min-width: 1280px;
+}
+
+/* ── TOKENS ── */
+:root {
+  --verde: #002612;
+  --lima: #E6FF82;
+  --lila: #E3C5F9;
+  --negro: #0a0a0a;
+  --crema: #FFFAF8;
+  --crema-2: #F5EFE8;
+  --gris-texto: #444;
+  --gris-suave: #888;
+  --lila-pale: #f5eeff;
+  --lima-pale: #f4ffd6;
+  --verde-medio: #1a4028;
+}
+
+/* ── BADGE WIREFRAME ── */
+.wf-badge {
+  position: fixed; top: 16px; right: 16px; z-index: 999;
+  background: #0a0a0a; color: #E6FF82;
+  font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 100px;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: #FFFAF8;
+  border-bottom: 1px solid #e0d8d0;
+  padding: 0 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 800;
+  color: var(--verde); letter-spacing: -0.01em;
+}
+.nav-logo span { color: #0a0a0a; }
+.nav-links { display: flex; gap: 36px; }
+.nav-links a {
+  font-size: 14px; font-weight: 500; color: #444;
+  text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--verde); }
+.nav-cta {
+  background: var(--verde); color: var(--lima);
+  font-size: 13px; font-weight: 600;
+  padding: 10px 22px; border-radius: 100px;
+  cursor: pointer;
+}
+
+/* ── SECTION WRAPPER ── */
+.section { padding: 80px 60px; }
+.section-alt { background: var(--crema-2); }
+.section-dark { background: var(--verde); }
+.section-black { background: var(--negro); }
+
+.eyebrow {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gris-suave); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: ''; width: 24px; height: 1px; background: #bbb; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--verde);
+  padding: 0 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 580px;
+  align-items: center;
+  gap: 60px;
+}
+.hero-left { padding: 80px 0; }
+.hero-tag {
+  display: inline-block;
+  background: rgba(230,255,130,0.15);
+  border: 1px solid rgba(230,255,130,0.3);
+  color: var(--lima);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 100px;
+  margin-bottom: 28px;
+}
+.hero-h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 60px; font-weight: 800;
+  line-height: 1.05; color: #FFFAF8;
+  margin-bottom: 10px;
+}
+.hero-h1 em { color: var(--lima); font-style: normal; font-weight: 800; }
+.hero-sub-h {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 28px; font-weight: 300;
+  color: rgba(255,250,248,0.7);
+  line-height: 1.3; margin-bottom: 24px;
+}
+.hero-body {
+  font-size: 16px; font-weight: 400;
+  color: rgba(255,250,248,0.65);
+  line-height: 1.7; max-width: 460px;
+  margin-bottom: 40px;
+}
+.hero-ctas { display: flex; gap: 12px; align-items: center; }
+.btn-lima {
+  background: var(--lima); color: var(--verde);
+  font-size: 14px; font-weight: 700;
+  padding: 13px 28px; border-radius: 100px; cursor: pointer;
+}
+.btn-ghost {
+  border: 1px solid rgba(255,255,255,0.3); color: #FFFAF8;
+  font-size: 14px; font-weight: 500;
+  padding: 13px 28px; border-radius: 100px; cursor: pointer;
+}
+.hero-right {
+  position: relative;
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 60px 0;
+}
+.hero-img-main {
+  background: rgba(255,255,255,0.07);
+  border: 1px dashed rgba(255,255,255,0.15);
+  border-radius: 16px; height: 280px;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-img-main span { font-size: 13px; color: rgba(255,255,255,0.3); }
+.hero-stats {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+}
+.stat-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; padding: 16px;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px; font-weight: 800;
+  color: var(--lima); line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label { font-size: 12px; color: rgba(255,250,248,0.6); line-height: 1.4; }
+
+/* ── SERVICIOS ── */
+.srv-intro {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: start;
+  margin-bottom: 48px;
+}
+.srv-intro-left h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 40px; font-weight: 800;
+  color: var(--negro); line-height: 1.1;
+  margin-bottom: 16px;
+}
+.srv-intro-left h2 em { color: var(--verde); font-style: normal; }
+.srv-intro-right {
+  padding-top: 8px;
+  font-size: 16px; color: var(--gris-texto); line-height: 1.7;
+}
+
+.srv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.srv-card {
+  background: #fff;
+  border: 1px solid #e8e2da;
+  border-radius: 16px;
+  padding: 28px;
+  display: flex; flex-direction: column;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.srv-card:hover { border-color: var(--verde); }
+.srv-card-accent { background: var(--verde); border-color: var(--verde); }
+.srv-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--lima); display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px; font-size: 22px;
+}
+.srv-card-accent .srv-icon { background: rgba(230,255,130,0.15); }
+.srv-card h3 {
+  font-size: 17px; font-weight: 600;
+  color: var(--negro); margin-bottom: 8px; line-height: 1.3;
+}
+.srv-card-accent h3 { color: var(--lima); }
+.srv-card p { font-size: 14px; color: var(--gris-texto); line-height: 1.6; flex: 1; }
+.srv-card-accent p { color: rgba(255,250,248,0.65); }
+.srv-card-link {
+  margin-top: 20px; font-size: 13px; font-weight: 600;
+  color: var(--verde); display: flex; align-items: center; gap: 4px;
+}
+.srv-card-accent .srv-card-link { color: var(--lima); }
+
+.srv-wide {
+  margin-top: 16px;
+  background: var(--lima-pale);
+  border: 1px solid #c8e060;
+  border-radius: 16px; padding: 28px 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 40px;
+}
+.srv-wide h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 700; color: var(--verde); margin-bottom: 6px;
+}
+.srv-wide p { font-size: 15px; color: var(--verde-medio); max-width: 520px; line-height: 1.6; }
+.btn-verde {
+  background: var(--verde); color: var(--lima);
+  font-size: 13px; font-weight: 700;
+  padding: 12px 24px; border-radius: 100px;
+  white-space: nowrap; cursor: pointer;
+}
+
+/* ── CÓMO TRABAJAMOS ── */
+.como-wrap {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.como-left h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 40px; font-weight: 800;
+  color: var(--negro); line-height: 1.1;
+  margin-bottom: 16px;
+}
+.como-left h2 em { color: var(--verde); font-style: normal; }
+.como-left p {
+  font-size: 16px; color: var(--gris-texto);
+  line-height: 1.7; margin-bottom: 32px;
+}
+.como-cta-link {
+  font-size: 14px; font-weight: 600; color: var(--verde);
+  display: flex; align-items: center; gap: 6px;
+  cursor: pointer;
+}
+.como-right { display: flex; flex-direction: column; gap: 0; }
+.paso {
+  display: flex; gap: 20px;
+  padding-bottom: 28px;
+  position: relative;
+}
+.paso:last-child { padding-bottom: 0; }
+.paso-left { display: flex; flex-direction: column; align-items: center; }
+.paso-num {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--lima); display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; color: var(--verde);
+  flex-shrink: 0;
+}
+.paso-line {
+  width: 1px; flex: 1; margin-top: 6px;
+  border-left: 1px dashed #c8c0b8;
+}
+.paso:last-child .paso-line { display: none; }
+.paso-content { padding-top: 8px; }
+.paso-content h4 {
+  font-size: 17px; font-weight: 600; color: var(--negro);
+  margin-bottom: 6px;
+}
+.paso-content p { font-size: 14px; color: var(--gris-texto); line-height: 1.6; }
+
+/* ── PARA QUIÉN ── */
+.pq-header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: start;
+  margin-bottom: 48px;
+}
+.pq-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 40px; font-weight: 800;
+  color: #FFFAF8; line-height: 1.1;
+}
+.pq-header h2 em { color: var(--lima); font-style: normal; }
+.pq-header p { font-size: 16px; color: rgba(255,250,248,0.65); line-height: 1.7; padding-top: 8px; }
+.pq-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.pq-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px; padding: 24px 20px;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.pq-card:hover { background: rgba(255,255,255,0.12); }
+.pq-icon { font-size: 28px; margin-bottom: 14px; }
+.pq-card h4 {
+  font-size: 15px; font-weight: 600;
+  color: #FFFAF8; line-height: 1.3; margin-bottom: 6px;
+}
+.pq-card p { font-size: 12px; color: rgba(255,250,248,0.55); line-height: 1.5; }
+
+/* ── POR QUÉ VÉTICA ── */
+.porque-wrap {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+}
+.porque-left { position: sticky; top: 100px; }
+.porque-left h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 40px; font-weight: 800;
+  color: var(--negro); line-height: 1.1;
+  margin-bottom: 16px;
+}
+.porque-left h2 em { color: var(--verde); font-style: normal; }
+.porque-left p { font-size: 16px; color: var(--gris-texto); line-height: 1.7; margin-bottom: 32px; }
+.porque-img {
+  background: var(--crema-2);
+  border: 1px dashed #c0b8b0;
+  border-radius: 16px; height: 240px;
+  display: flex; align-items: center; justify-content: center;
+}
+.porque-img span { font-size: 12px; color: #aaa; }
+.porque-right { display: flex; flex-direction: column; gap: 16px; }
+.dif-card {
+  background: #fff;
+  border: 1px solid #e8e2da;
+  border-radius: 14px; padding: 24px 28px;
+  display: flex; gap: 20px; align-items: flex-start;
+}
+.dif-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--lila); display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.dif-text h4 { font-size: 16px; font-weight: 600; color: var(--negro); margin-bottom: 6px; }
+.dif-text p { font-size: 14px; color: var(--gris-texto); line-height: 1.6; }
+
+/* ── TESTIMONIOS ── */
+.test-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-bottom: 40px;
+}
+.test-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 40px; font-weight: 800;
+  color: var(--negro); line-height: 1.1;
+}
+.test-header h2 em { color: var(--verde); font-style: normal; }
+.test-header a { font-size: 14px; font-weight: 600; color: var(--verde); }
+.test-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+.test-card {
+  background: #fff;
+  border: 1px solid #e8e2da;
+  border-radius: 16px; padding: 28px;
+}
+.test-stars { color: #1a6b2a; font-size: 15px; margin-bottom: 16px; }
+.test-quote {
+  font-size: 15px; color: var(--negro);
+  line-height: 1.7; font-style: italic;
+  margin-bottom: 20px;
+}
+.test-author { display: flex; align-items: center; gap: 12px; }
+.test-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--lila); display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: #5a2d8a;
+  flex-shrink: 0;
+}
+.test-name { font-size: 13px; font-weight: 600; color: var(--negro); }
+.test-role { font-size: 12px; color: var(--gris-suave); }
+
+/* ── BLOG ── */
+.blog-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-bottom: 40px;
+}
+.blog-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 40px; font-weight: 800;
+  color: var(--negro);
+}
+.blog-header a { font-size: 14px; font-weight: 600; color: var(--verde); }
+.blog-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
+.blog-card {
+  background: #fff;
+  border: 1px solid #e8e2da;
+  border-radius: 16px; overflow: hidden;
+  cursor: pointer;
+}
+.blog-img {
+  height: 200px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.blog-img-main { height: 240px; }
+.blog-img.lila-bg { background: var(--lila-pale); }
+.blog-img.lima-bg { background: var(--lima-pale); }
+.blog-img.crema-bg { background: var(--crema-2); }
+.blog-img-icon { font-size: 48px; opacity: 0.4; }
+.blog-img-label {
+  position: absolute; bottom: 12px; left: 16px;
+  background: #fff; border-radius: 100px;
+  font-size: 11px; font-weight: 600; color: #5a2d8a;
+  padding: 4px 12px;
+}
+.blog-img-label.lima { color: var(--verde); }
+.blog-img-label.orange { color: #8a3d00; }
+.blog-body { padding: 20px 24px 24px; }
+.blog-body h4 {
+  font-size: 16px; font-weight: 600; color: var(--negro);
+  line-height: 1.4; margin-bottom: 8px;
+}
+.blog-body p { font-size: 13px; color: var(--gris-texto); line-height: 1.6; }
+.blog-meta { margin-top: 16px; font-size: 12px; color: var(--gris-suave); }
+
+/* ── CTA FINAL ── */
+.cta-final {
+  background: var(--negro);
+  padding: 100px 60px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.cta-left h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 48px; font-weight: 800;
+  color: #fff; line-height: 1.1;
+  margin-bottom: 20px;
+}
+.cta-left h2 em { color: var(--lima); font-style: normal; }
+.cta-left p { font-size: 16px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+.cta-right { display: flex; flex-direction: column; gap: 16px; }
+.cta-btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-lima-lg {
+  background: var(--lima); color: var(--verde);
+  font-size: 15px; font-weight: 700;
+  padding: 15px 32px; border-radius: 100px; cursor: pointer;
+}
+.btn-ghost-lg {
+  border: 1px solid rgba(255,255,255,0.25); color: #fff;
+  font-size: 15px; font-weight: 500;
+  padding: 15px 32px; border-radius: 100px; cursor: pointer;
+}
+.cta-micro { font-size: 13px; color: rgba(255,255,255,0.35); }
+.cta-garantias {
+  display: flex; gap: 20px; flex-wrap: wrap; margin-top: 8px;
+}
+.garantia {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: rgba(255,255,255,0.5);
+}
+.garantia::before {
+  content: '✓'; font-size: 12px; font-weight: 700;
+  color: var(--lima); width: 18px; height: 18px;
+  border-radius: 50%; border: 1px solid var(--lima);
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--verde);
+  padding: 60px 60px 32px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+  gap: 40px; padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 32px;
+}
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 800; color: var(--lima);
+  margin-bottom: 12px;
+}
+.footer-desc { font-size: 13px; color: rgba(255,250,248,0.5); line-height: 1.7; margin-bottom: 20px; }
+.footer-social { display: flex; gap: 10px; }
+.social-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: rgba(255,250,248,0.6);
+  cursor: pointer;
+}
+.footer-col h5 {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,250,248,0.4); margin-bottom: 16px;
+}
+.footer-col a {
+  display: block; font-size: 14px;
+  color: rgba(255,250,248,0.7); text-decoration: none;
+  margin-bottom: 10px; transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--lima); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: rgba(255,250,248,0.35);
+}
+</style>
+</head>
+<body>
+
+<div class="wf-badge">Wireframe · Home</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" style="width:140px;height:40px;display:flex;align-items:center;"><svg width="100%" height="100%" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="100 255 530 210"><defs><style>.lnav-1{fill:#e6ff82;}.lnav-1,.lnav-2{stroke-width:0px;}.lnav-2{fill:#002612;}</style></defs><path class="lnav-2" d="M219.87,274.13l13.39-16.13h-13.73l-9.27,16.13h9.61ZM254.21,388.45h-64.03v-41.2h57.16v-12.02h-57.16v-41.2h62.31v-12.02h-77.07v118.44h78.79v-12.02Z"/><path class="lnav-2" d="M364.06,294.05v-12.02h-99.22v12.02h42.22v106.42h14.76v-106.42h42.23Z"/><path class="lnav-2" d="M395.99,400.47v-118.44h-14.76v118.44h14.76Z"/><path class="lnav-2" d="M473.41,279.63c-33.65,0-55.96,26.09-55.96,62.14s19.22,61.11,53.73,61.11c31.24,0,47.2-18.71,49.44-40.17l.17-1.72h-14.76l-.34,1.72c-3.43,16.99-13.9,28.5-33.64,28.5-23.35,0-38.11-20.94-38.11-50.12s14.93-49.78,39.14-49.78c19.74,0,30.21,11.5,33.64,28.5l.34,1.72h14.76l-.17-1.72c-2.4-23.17-18.2-40.17-48.23-40.17Z"/><path class="lnav-2" d="M163.23,281.24h-12.23l-11.01,108.12h-12.54l-11.01-108.12h-12.23l12.23,120.36h34.56l12.23-120.36Z"/><path class="lnav-2" d="M590.75,400.99l-12.23-120.36h-34.56l-12.23,120.36h12.23l4.43-43.89h25.54l4.59,43.89h12.23ZM549.61,344.87l5.35-52h12.54l5.2,52h-23.09Z"/><path class="lnav-2" d="M114.31,441.66v-20h12.38v1.97h-9.97v6.98h9.12v1.94h-9.12v7.15h9.97v1.97h-12.38Z"/><path class="lnav-2" d="M135.72,442c-1.7,0-3.11-.43-4.24-1.28-1.12-.86-1.78-2.02-1.97-3.49h2.46c.15.74.54,1.39,1.18,1.93.64.55,1.5.82,2.6.82,1.01,0,1.75-.21,2.22-.65.48-.43.71-.94.71-1.53,0-.86-.31-1.43-.93-1.71-.62-.29-1.49-.54-2.61-.77-.76-.15-1.52-.37-2.28-.66-.76-.29-1.4-.7-1.92-1.22-.51-.53-.77-1.22-.77-2.07,0-1.24.46-2.26,1.39-3.04.92-.79,2.18-1.19,3.75-1.19s2.74.38,3.71,1.13c.96.75,1.52,1.82,1.67,3.21h-2.38c-.1-.72-.41-1.29-.93-1.7-.52-.41-1.22-.62-2.1-.62s-1.52.19-1.99.55c-.46.36-.69.84-.69,1.43s.3,1.02.89,1.34c.6.32,1.42.6,2.45.83.87.19,1.7.43,2.49.7.79.27,1.44.68,1.95,1.23.51.55.76,1.33.76,2.36.02,1.28-.46,2.34-1.44,3.17-.98.82-2.31,1.24-3.98,1.24Z"/><path class="lnav-2" d="M150.18,441.66c-1.3,0-2.32-.31-3.06-.94s-1.11-1.76-1.11-3.4v-7.8h-2.46v-2.02h2.46l.31-3.4h2.08v3.4h4.17v2.02h-4.17v7.8c0,.89.18,1.5.54,1.82.36.32,1,.48,1.92.48h1.48v2.05h-2.17Z"/><path class="lnav-2" d="M160.8,442c-1.67,0-3.01-.51-4-1.53-.99-1.02-1.48-2.59-1.48-4.7v-8.29h2.41v8.03c0,2.95,1.21,4.43,3.63,4.43,1.24,0,2.26-.44,3.07-1.33.81-.89,1.22-2.15,1.22-3.78v-7.35h2.4v14.17h-2.17l-.17-2.55c-.44.9-1.1,1.61-1.97,2.12-.86.51-1.84.77-2.93.77Z"/><path class="lnav-2" d="M178.41,442c-1.41,0-2.65-.32-3.71-.97-1.05-.65-1.87-1.53-2.45-2.65-.58-1.13-.87-2.41-.87-3.83s.29-2.7.88-3.82c.59-1.11,1.42-1.99,2.46-2.62,1.05-.64,2.28-.96,3.72-.96,1.16,0,2.19.24,3.08.71.9.48,1.6,1.15,2.09,2.01v-8.77h2.4v20.57h-2.17l-.23-2.34c-.46.68-1.12,1.3-1.98,1.85-.86.55-1.93.83-3.22.83ZM178.66,439.92c.95,0,1.79-.22,2.53-.67.73-.45,1.3-1.07,1.71-1.87.41-.8.62-1.73.62-2.79s-.21-2.01-.62-2.8c-.41-.8-.98-1.42-1.71-1.87-.74-.45-1.58-.67-2.53-.67s-1.77.23-2.5.67c-.74.45-1.31,1.07-1.72,1.87-.41.8-.61,1.73-.61,2.8s.2,2,.61,2.79c.41.8.98,1.42,1.72,1.87.73.45,1.57.67,2.5.67Z"/><path class="lnav-2" d="M191.38,424.34c-.48,0-.87-.15-1.19-.47-.32-.32-.48-.71-.48-1.19s.16-.84.48-1.14c.32-.3.71-.46,1.19-.46s.85.15,1.17.46.48.68.48,1.14-.16.87-.48,1.19c-.32.31-.71.47-1.17.47ZM190.17,441.66v-14.17h2.41v14.17h-2.41Z"/><path class="lnav-2" d="M203.21,442c-1.34,0-2.54-.3-3.6-.91s-1.91-1.47-2.53-2.59c-.62-1.11-.93-2.42-.93-3.93s.31-2.82.94-3.94c.63-1.11,1.49-1.98,2.56-2.59,1.08-.61,2.28-.91,3.62-.91s2.53.3,3.59.91c1.07.61,1.91,1.47,2.53,2.59.62,1.12.93,2.43.93,3.94s-.31,2.81-.94,3.93c-.63,1.12-1.48,1.98-2.56,2.59-1.08.61-2.28.91-3.61.91ZM203.21,439.95c.82,0,1.58-.2,2.28-.6.7-.4,1.27-1.01,1.71-1.81.44-.8.67-1.79.67-2.97s-.22-2.18-.65-2.98c-.43-.8-1-1.4-1.7-1.8-.7-.4-1.45-.61-2.25-.61s-1.58.2-2.29.61c-.7.4-1.27,1-1.71,1.8s-.66,1.79-.66,2.98.22,2.17.66,2.97,1,1.4,1.7,1.81c.7.4,1.44.6,2.24.6Z"/><path class="lnav-2" d="M498.45,442c-1.81,0-3.23-.5-4.26-1.51-1.03-1.01-1.54-2.41-1.54-4.2h2.43c0,1.01.25,1.86.74,2.55.49.68,1.36,1.03,2.6,1.03s2.04-.33,2.5-1c.47-.67.7-1.5.7-2.49v-14.72h2.41v14.72c0,1.77-.49,3.15-1.47,4.14-.98.99-2.35,1.48-4.11,1.48Z"/><path class="lnav-2" d="M513.28,442c-1.67,0-3.01-.51-4-1.53-.99-1.02-1.48-2.59-1.48-4.7v-8.29h2.41v8.03c0,2.95,1.21,4.43,3.63,4.43,1.24,0,2.26-.44,3.07-1.33.81-.89,1.22-2.15,1.22-3.78v-7.35h2.4v14.17h-2.17l-.17-2.55c-.44.9-1.1,1.61-1.97,2.12-.86.51-1.84.77-2.93.77Z"/><path class="lnav-2" d="M524.45,441.66v-14.17h2.18l.2,2.72c.44-.94,1.1-1.68,2-2.23.9-.55,2.01-.83,3.32-.83v2.51h-.66c-.84,0-1.61.15-2.32.45-.7.3-1.26.8-1.68,1.5s-.63,1.68-.63,2.92v7.14h-2.41Z"/><path class="lnav-2" d="M534.82,441.66v-14.17h2.41v14.17h-2.41ZM535.36,426.32v-1.81l6-3.62v2.08l-6,3.35Z"/><path class="lnav-2" d="M547.6,442c-1.41,0-2.65-.32-3.71-.97-1.05-.65-1.87-1.53-2.45-2.65-.58-1.13-.87-2.41-.87-3.83s.29-2.7.88-3.82c.59-1.11,1.42-1.99,2.46-2.62,1.05-.64,2.28-.96,3.72-.96,1.16,0,2.19.24,3.08.71.9.48,1.6,1.15,2.09,2.01v-8.77h2.4v20.57h-2.17l-.23-2.34c-.46.68-1.12,1.3-1.98,1.85-.86.55-1.93.83-3.22.83ZM547.86,439.92c.95,0,1.79-.22,2.53-.67.73-.45,1.3-1.07,1.71-1.87.41-.8.62-1.73.62-2.79s-.21-2.01-.62-2.8c-.41-.8-.98-1.42-1.71-1.87-.74-.45-1.58-.67-2.53-.67s-1.77.23-2.5.67c-.74.45-1.31,1.07-1.72,1.87-.41.8-.61,1.73-.61,2.8s.2,2,.61,2.79c.41.8.98,1.42,1.72,1.87.73.45,1.57.67,2.5.67Z"/><path class="lnav-2" d="M560.58,424.34c-.48,0-.87-.15-1.19-.47-.32-.32-.48-.71-.48-1.19s.16-.84.48-1.14c.32-.3.71-.46,1.19-.46s.85.15,1.17.46.48.68.48,1.14-.16.87-.48,1.19c-.32.31-.71.47-1.17.47ZM559.37,441.66v-14.17h2.41v14.17h-2.41Z"/><path class="lnav-2" d="M572.46,442c-1.36,0-2.57-.31-3.65-.92-1.07-.62-1.92-1.49-2.54-2.6-.62-1.11-.93-2.41-.93-3.9s.31-2.79.93-3.91c.62-1.11,1.47-1.98,2.54-2.6,1.08-.62,2.29-.93,3.65-.93,1.67,0,3.08.44,4.24,1.32,1.15.87,1.88,2.04,2.19,3.51h-2.45c-.19-.87-.66-1.55-1.41-2.04-.74-.49-1.61-.73-2.6-.73-.8,0-1.55.2-2.26.61-.7.4-1.27,1-1.71,1.8s-.66,1.79-.66,2.98.22,2.17.66,2.97,1.01,1.4,1.71,1.82c.71.41,1.46.62,2.26.62.99,0,1.85-.24,2.6-.73.75-.49,1.22-1.18,1.41-2.07h2.45c-.29,1.43-1.01,2.6-2.18,3.49-1.16.89-2.58,1.34-4.25,1.34Z"/><path class="lnav-2" d="M588.69,442c-1.34,0-2.54-.3-3.6-.91s-1.91-1.47-2.53-2.59c-.62-1.11-.93-2.42-.93-3.93s.31-2.82.94-3.94c.63-1.11,1.49-1.98,2.56-2.59,1.08-.61,2.28-.91,3.62-.91s2.53.3,3.59.91c1.07.61,1.91,1.47,2.53,2.59.62,1.12.93,2.43.93,3.94s-.31,2.81-.94,3.93c-.63,1.12-1.48,1.98-2.56,2.59-1.08.61-2.28.91-3.61.91ZM588.69,439.95c.82,0,1.58-.2,2.28-.6.7-.4,1.27-1.01,1.71-1.81.44-.8.67-1.79.67-2.97s-.22-2.18-.65-2.98c-.43-.8-1-1.4-1.7-1.8-.7-.4-1.45-.61-2.25-.61s-1.58.2-2.29.61c-.7.4-1.27,1-1.71,1.8s-.66,1.79-.66,2.98.22,2.17.66,2.97,1,1.4,1.7,1.81c.7.4,1.44.6,2.24.6Z"/></svg></div>
+  <div class="nav-links">
+    <a href="#">Servicios</a>
+    <a href="#">Cómo trabajamos</a>
+    <a href="#">Nosotros</a>
+    <a href="#">Blog</a>
+    <a href="#">Contacto</a>
+  </div>
+  <div class="nav-cta">Agenda una asesoría</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div style="width:180px;height:52px;margin-bottom:36px;"><svg width="100%" height="100%" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="100 255 530 210"><defs><style>.ldark-1{fill:#e6ff82;}.ldark-1,.ldark-2{stroke-width:0px;}.ldark-2{fill:#002612;}</style></defs><path class="ldark-1" d="M219.87,274.13l13.39-16.13h-13.73l-9.27,16.13h9.61ZM254.21,388.45h-64.03v-41.2h57.16v-12.02h-57.16v-41.2h62.31v-12.02h-77.07v118.44h78.79v-12.02Z"/><path class="ldark-1" d="M364.06,294.05v-12.02h-99.22v12.02h42.22v106.42h14.76v-106.42h42.23Z"/><path class="ldark-1" d="M395.99,400.47v-118.44h-14.76v118.44h14.76Z"/><path class="ldark-1" d="M473.41,279.63c-33.65,0-55.96,26.09-55.96,62.14s19.22,61.11,53.73,61.11c31.24,0,47.2-18.71,49.44-40.17l.17-1.72h-14.76l-.34,1.72c-3.43,16.99-13.9,28.5-33.64,28.5-23.35,0-38.11-20.94-38.11-50.12s14.93-49.78,39.14-49.78c19.74,0,30.21,11.5,33.64,28.5l.34,1.72h14.76l-.17-1.72c-2.4-23.17-18.2-40.17-48.23-40.17Z"/><path class="ldark-1" d="M163.23,281.24h-12.23l-11.01,108.12h-12.54l-11.01-108.12h-12.23l12.23,120.36h34.56l12.23-120.36Z"/><path class="ldark-1" d="M590.75,400.99l-12.23-120.36h-34.56l-12.23,120.36h12.23l4.43-43.89h25.54l4.59,43.89h12.23ZM549.61,344.87l5.35-52h12.54l5.2,52h-23.09Z"/><path class="ldark-1" d="M114.31,441.66v-20h12.38v1.97h-9.97v6.98h9.12v1.94h-9.12v7.15h9.97v1.97h-12.38Z"/><path class="ldark-1" d="M135.72,442c-1.7,0-3.11-.43-4.24-1.28-1.12-.86-1.78-2.02-1.97-3.49h2.46c.15.74.54,1.39,1.18,1.93.64.55,1.5.82,2.6.82,1.01,0,1.75-.21,2.22-.65.48-.43.71-.94.71-1.53,0-.86-.31-1.43-.93-1.71-.62-.29-1.49-.54-2.61-.77-.76-.15-1.52-.37-2.28-.66-.76-.29-1.4-.7-1.92-1.22-.51-.53-.77-1.22-.77-2.07,0-1.24.46-2.26,1.39-3.04.92-.79,2.18-1.19,3.75-1.19s2.74.38,3.71,1.13c.96.75,1.52,1.82,1.67,3.21h-2.38c-.1-.72-.41-1.29-.93-1.7-.52-.41-1.22-.62-2.1-.62s-1.52.19-1.99.55c-.46.36-.69.84-.69,1.43s.3,1.02.89,1.34c.6.32,1.42.6,2.45.83.87.19,1.7.43,2.49.7.79.27,1.44.68,1.95,1.23.51.55.76,1.33.76,2.36.02,1.28-.46,2.34-1.44,3.17-.98.82-2.31,1.24-3.98,1.24Z"/><path class="ldark-1" d="M150.18,441.66c-1.3,0-2.32-.31-3.06-.94s-1.11-1.76-1.11-3.4v-7.8h-2.46v-2.02h2.46l.31-3.4h2.08v3.4h4.17v2.02h-4.17v7.8c0,.89.18,1.5.54,1.82.36.32,1,.48,1.92.48h1.48v2.05h-2.17Z"/><path class="ldark-1" d="M160.8,442c-1.67,0-3.01-.51-4-1.53-.99-1.02-1.48-2.59-1.48-4.7v-8.29h2.41v8.03c0,2.95,1.21,4.43,3.63,4.43,1.24,0,2.26-.44,3.07-1.33.81-.89,1.22-2.15,1.22-3.78v-7.35h2.4v14.17h-2.17l-.17-2.55c-.44.9-1.1,1.61-1.97,2.12-.86.51-1.84.77-2.93.77Z"/><path class="ldark-1" d="M178.41,442c-1.41,0-2.65-.32-3.71-.97-1.05-.65-1.87-1.53-2.45-2.65-.58-1.13-.87-2.41-.87-3.83s.29-2.7.88-3.82c.59-1.11,1.42-1.99,2.46-2.62,1.05-.64,2.28-.96,3.72-.96,1.16,0,2.19.24,3.08.71.9.48,1.6,1.15,2.09,2.01v-8.77h2.4v20.57h-2.17l-.23-2.34c-.46.68-1.12,1.3-1.98,1.85-.86.55-1.93.83-3.22.83ZM178.66,439.92c.95,0,1.79-.22,2.53-.67.73-.45,1.3-1.07,1.71-1.87.41-.8.62-1.73.62-2.79s-.21-2.01-.62-2.8c-.41-.8-.98-1.42-1.71-1.87-.74-.45-1.58-.67-2.53-.67s-1.77.23-2.5.67c-.74.45-1.31,1.07-1.72,1.87-.41.8-.61,1.73-.61,2.8s.2,2,.61,2.79c.41.8.98,1.42,1.72,1.87.73.45,1.57.67,2.5.67Z"/><path class="ldark-1" d="M191.38,424.34c-.48,0-.87-.15-1.19-.47-.32-.32-.48-.71-.48-1.19s.16-.84.48-1.14c.32-.3.71-.46,1.19-.46s.85.15,1.17.46.48.68.48,1.14-.16.87-.48,1.19c-.32.31-.71.47-1.17.47ZM190.17,441.66v-14.17h2.41v14.17h-2.41Z"/><path class="ldark-1" d="M203.21,442c-1.34,0-2.54-.3-3.6-.91s-1.91-1.47-2.53-2.59c-.62-1.11-.93-2.42-.93-3.93s.31-2.82.94-3.94c.63-1.11,1.49-1.98,2.56-2.59,1.08-.61,2.28-.91,3.62-.91s2.53.3,3.59.91c1.07.61,1.91,1.47,2.53,2.59.62,1.12.93,2.43.93,3.94s-.31,2.81-.94,3.93c-.63,1.12-1.48,1.98-2.56,2.59-1.08.61-2.28.91-3.61.91ZM203.21,439.95c.82,0,1.58-.2,2.28-.6.7-.4,1.27-1.01,1.71-1.81.44-.8.67-1.79.67-2.97s-.22-2.18-.65-2.98c-.43-.8-1-1.4-1.7-1.8-.7-.4-1.45-.61-2.25-.61s-1.58.2-2.29.61c-.7.4-1.27,1-1.71,1.8s-.66,1.79-.66,2.98.22,2.17.66,2.97,1,1.4,1.7,1.81c.7.4,1.44.6,2.24.6Z"/><path class="ldark-1" d="M498.45,442c-1.81,0-3.23-.5-4.26-1.51-1.03-1.01-1.54-2.41-1.54-4.2h2.43c0,1.01.25,1.86.74,2.55.49.68,1.36,1.03,2.6,1.03s2.04-.33,2.5-1c.47-.67.7-1.5.7-2.49v-14.72h2.41v14.72c0,1.77-.49,3.15-1.47,4.14-.98.99-2.35,1.48-4.11,1.48Z"/><path class="ldark-1" d="M513.28,442c-1.67,0-3.01-.51-4-1.53-.99-1.02-1.48-2.59-1.48-4.7v-8.29h2.41v8.03c0,2.95,1.21,4.43,3.63,4.43,1.24,0,2.26-.44,3.07-1.33.81-.89,1.22-2.15,1.22-3.78v-7.35h2.4v14.17h-2.17l-.17-2.55c-.44.9-1.1,1.61-1.97,2.12-.86.51-1.84.77-2.93.77Z"/><path class="ldark-1" d="M524.45,441.66v-14.17h2.18l.2,2.72c.44-.94,1.1-1.68,2-2.23.9-.55,2.01-.83,3.32-.83v2.51h-.66c-.84,0-1.61.15-2.32.45-.7.3-1.26.8-1.68,1.5s-.63,1.68-.63,2.92v7.14h-2.41Z"/><path class="ldark-1" d="M534.82,441.66v-14.17h2.41v14.17h-2.41ZM535.36,426.32v-1.81l6-3.62v2.08l-6,3.35Z"/><path class="ldark-1" d="M547.6,442c-1.41,0-2.65-.32-3.71-.97-1.05-.65-1.87-1.53-2.45-2.65-.58-1.13-.87-2.41-.87-3.83s.29-2.7.88-3.82c.59-1.11,1.42-1.99,2.46-2.62,1.05-.64,2.28-.96,3.72-.96,1.16,0,2.19.24,3.08.71.9.48,1.6,1.15,2.09,2.01v-8.77h2.4v20.57h-2.17l-.23-2.34c-.46.68-1.12,1.3-1.98,1.85-.86.55-1.93.83-3.22.83ZM547.86,439.92c.95,0,1.79-.22,2.53-.67.73-.45,1.3-1.07,1.71-1.87.41-.8.62-1.73.62-2.79s-.21-2.01-.62-2.8c-.41-.8-.98-1.42-1.71-1.87-.74-.45-1.58-.67-2.53-.67s-1.77.23-2.5.67c-.74.45-1.31,1.07-1.72,1.87-.41.8-.61,1.73-.61,2.8s.2,2,.61,2.79c.41.8.98,1.42,1.72,1.87.73.45,1.57.67,2.5.67Z"/><path class="ldark-1" d="M560.58,424.34c-.48,0-.87-.15-1.19-.47-.32-.32-.48-.71-.48-1.19s.16-.84.48-1.14c.32-.3.71-.46,1.19-.46s.85.15,1.17.46.48.68.48,1.14-.16.87-.48,1.19c-.32.31-.71.47-1.17.47ZM559.37,441.66v-14.17h2.41v14.17h-2.41Z"/><path class="ldark-1" d="M572.46,442c-1.36,0-2.57-.31-3.65-.92-1.07-.62-1.92-1.49-2.54-2.6-.62-1.11-.93-2.41-.93-3.9s.31-2.79.93-3.91c.62-1.11,1.47-1.98,2.54-2.6,1.08-.62,2.29-.93,3.65-.93,1.67,0,3.08.44,4.24,1.32,1.15.87,1.88,2.04,2.19,3.51h-2.45c-.19-.87-.66-1.55-1.41-2.04-.74-.49-1.61-.73-2.6-.73-.8,0-1.55.2-2.26.61-.7.4-1.27,1-1.71,1.8s-.66,1.79-.66,2.98.22,2.17.66,2.97,1.01,1.4,1.71,1.82c.71.41,1.46.62,2.26.62.99,0,1.85-.24,2.6-.73.75-.49,1.22-1.18,1.41-2.07h2.45c-.29,1.43-1.01,2.6-2.18,3.49-1.16.89-2.58,1.34-4.25,1.34Z"/><path class="ldark-1" d="M588.69,442c-1.34,0-2.54-.3-3.6-.91s-1.91-1.47-2.53-2.59c-.62-1.11-.93-2.42-.93-3.93s.31-2.82.94-3.94c.63-1.11,1.49-1.98,2.56-2.59,1.08-.61,2.28-.91,3.62-.91s2.53.3,3.59.91c1.07.61,1.91,1.47,2.53,2.59.62,1.12.93,2.43.93,3.94s-.31,2.81-.94,3.93c-.63,1.12-1.48,1.98-2.56,2.59-1.08.61-2.28.91-3.61.91ZM588.69,439.95c.82,0,1.58-.2,2.28-.6.7-.4,1.27-1.01,1.71-1.81.44-.8.67-1.79.67-2.97s-.22-2.18-.65-2.98c-.43-.8-1-1.4-1.7-1.8-.7-.4-1.45-.61-2.25-.61s-1.58.2-2.29.61c-.7.4-1.27,1-1.71,1.8s-.66,1.79-.66,2.98.22,2.17.66,2.97,1,1.4,1.7,1.81c.7.4,1.44.6,2.24.6Z"/></svg></div>
+    <div class="hero-tag">Firma boutique · Colombia</div>
+    <h1 class="hero-h1">Legal para<br><em>crecer.</em></h1>
+    <p class="hero-sub-h">Claro, estratégico<br>y sin complicaciones.</p>
+    <p class="hero-body">Acompañamos empresas, marcas, emprendedores y personas en sus decisiones legales más importantes — con claridad, estrategia y cercanía real.</p>
+    <div class="hero-ctas">
+      <div class="btn-lima">Agenda una asesoría</div>
+      <div class="btn-ghost">¿Qué servicio necesitas? →</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-main">
+      <span>foto editorial / ilustración principal</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">+8</div>
+        <div class="stat-label">años de experiencia jurídica</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">+200</div>
+        <div class="stat-label">marcas y empresas acompañadas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5</div>
+        <div class="stat-label">líneas de servicio estratégicas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section">
+  <div class="srv-intro">
+    <div class="srv-intro-left">
+      <div class="eyebrow">Qué hacemos</div>
+      <h2>Cinco líneas de servicio para <em>negocios que crecen</em></h2>
+    </div>
+    <div class="srv-intro-right">
+      No somos una firma de trámites. Cada línea de servicio está diseñada para acompañar decisiones legales reales: las que protegen lo que construiste y las que te permiten ir más lejos.
+    </div>
+  </div>
+  <div class="srv-grid">
+    <div class="srv-card srv-card-accent">
+      <div class="srv-icon">🛡</div>
+      <h3>Propiedad intelectual y activos intangibles</h3>
+      <p style="color:rgba(255,250,248,0.65);">Protegemos tus marcas, obras y activos creativos: registro, derechos de autor, licencias y software.</p>
+      <div class="srv-card-link">Conocer el servicio →</div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">🏢</div>
+      <h3>Derecho corporativo y crecimiento empresarial</h3>
+      <p>Estructuramos legalmente tu negocio para crecer: sociedades, accionistas, gobierno e inversionistas.</p>
+      <div class="srv-card-link">Conocer el servicio →</div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">📄</div>
+      <h3>Contratos, negocios y protección patrimonial</h3>
+      <p>Contratos comerciales, franquicias, negociación y acompañamiento en compraventa de inmuebles.</p>
+      <div class="srv-card-link">Conocer el servicio →</div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">💻</div>
+      <h3>Negocios digitales, datos y legal tech</h3>
+      <p>Legal para e-commerce, plataformas digitales, políticas de privacidad, IA y contratos tech.</p>
+      <div class="srv-card-link">Conocer el servicio →</div>
+    </div>
+    <div class="srv-card" style="border:1px dashed #c0b8b0; background:#fafafa;">
+      <div class="srv-icon" style="background:var(--lila);">📋</div>
+      <h3 style="color:#888;">¿No sabes cuál necesitas?</h3>
+      <p style="color:#aaa;">Haz el test legal — en 2 minutos te orientamos sin compromiso ni formularios largos.</p>
+      <div class="srv-card-link" style="color:#aaa;">Hacer el test →</div>
+    </div>
+  </div>
+  <div class="srv-wide">
+    <div>
+      <h3>Acompañamiento legal recurrente</h3>
+      <p>Tu equipo legal externo, cuando lo necesites. Bolsa de horas, asesoría mensual y revisión continua de documentos sin sorpresas.</p>
+    </div>
+    <div class="btn-verde">Conocer el servicio →</div>
+  </div>
+</section>
+
+<!-- CÓMO TRABAJAMOS -->
+<section class="section section-alt">
+  <div class="como-wrap">
+    <div class="como-left">
+      <div class="eyebrow">Cómo trabajamos</div>
+      <h2>Un proceso claro de <em>principio a fin</em></h2>
+      <p>Explicamos el proceso porque creemos que entender qué va a pasar — y cuándo — es parte del acompañamiento. Sin sorpresas, sin lenguaje jurídico innecesario.</p>
+      <div class="como-cta-link">Ver más sobre cómo trabajamos →</div>
+    </div>
+    <div class="como-right">
+      <div class="paso">
+        <div class="paso-left">
+          <div class="paso-num">01</div>
+          <div class="paso-line"></div>
+        </div>
+        <div class="paso-content">
+          <h4>Entendemos tu necesidad</h4>
+          <p>No hacemos suposiciones. Primero escuchamos tu situación real para entender qué está en juego — legal y estratégicamente.</p>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-left">
+          <div class="paso-num">02</div>
+          <div class="paso-line"></div>
+        </div>
+        <div class="paso-content">
+          <h4>Definimos una ruta legal clara</h4>
+          <p>Sin rodeos: te decimos qué se necesita hacer, en qué orden y por qué. Para que puedas decidir con información real.</p>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-left">
+          <div class="paso-num">03</div>
+          <div class="paso-line"></div>
+        </div>
+        <div class="paso-content">
+          <h4>Ejecutamos con orden y estrategia</h4>
+          <p>Cada acción tiene un propósito. Te mantenemos informado en cada etapa y resolvemos lo que vaya apareciendo.</p>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-left">
+          <div class="paso-num">04</div>
+          <div class="paso-line"></div>
+        </div>
+        <div class="paso-content">
+          <h4>Te acompañamos hasta el cierre</h4>
+          <p>No desaparecemos cuando se complica. Estamos contigo hasta que el asunto esté resuelto y entendido.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUIÉN -->
+<section class="section section-dark">
+  <div class="pq-header">
+    <div>
+      <div class="eyebrow" style="color:rgba(255,255,255,0.4);">Para quién trabajamos</div>
+      <h2>Negocios y personas<br>en <em>movimiento</em></h2>
+    </div>
+    <p>Si estás construyendo, creciendo, decidiendo o protegiendo algo importante — probablemente trabajamos contigo. Conoce los perfiles que más acompañamos.</p>
+  </div>
+  <div class="pq-grid">
+    <div class="pq-card">
+      <div class="pq-icon">🏢</div>
+      <h4>Empresas y negocios en crecimiento</h4>
+      <p>Que necesitan contratos, protección de marca y estructura legal para la siguiente etapa.</p>
+    </div>
+    <div class="pq-card">
+      <div class="pq-icon">🎨</div>
+      <h4>Emprendedores y marcas creativas</h4>
+      <p>Gastronomía, moda, audiovisual, marcas personales, proyectos creativos de todo tipo.</p>
+    </div>
+    <div class="pq-card">
+      <div class="pq-icon">🚀</div>
+      <h4>Startups y negocios digitales</h4>
+      <p>Plataformas, e-commerce, SaaS, apps y negocios que operan en el mundo digital.</p>
+    </div>
+    <div class="pq-card">
+      <div class="pq-icon">🌍</div>
+      <h4>Clientes internacionales en Colombia</h4>
+      <p>Empresas y marcas extranjeras que necesitan estructura y protección legal local.</p>
+    </div>
+    <div class="pq-card">
+      <div class="pq-icon">🏠</div>
+      <h4>Personas con decisiones patrimoniales</h4>
+      <p>Especialmente compra o venta de inmuebles — acompañamiento completo con seguridad jurídica.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ VÉTICA -->
+<section class="section">
+  <div class="porque-wrap">
+    <div class="porque-left">
+      <div class="eyebrow">Por qué Vética</div>
+      <h2>No somos abogados<br>de firma. Somos<br>tu <em>aliado legal.</em></h2>
+      <p style="margin-bottom:28px;">La diferencia no está en los títulos — está en cómo entendemos tu negocio y cómo te acompañamos en cada decisión.</p>
+      <div class="porque-img">
+        <span>foto equipo / María Elvira / espacio</span>
+      </div>
+    </div>
+    <div class="porque-right">
+      <div class="dif-card">
+        <div class="dif-icon">💬</div>
+        <div class="dif-text">
+          <h4>Hablamos en tu idioma</h4>
+          <p>Sin tecnicismos innecesarios. Te explicamos cada decisión para que la entiendas y la tomes con confianza — no solo para que la firmes.</p>
+        </div>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">👁️</div>
+        <div class="dif-text">
+          <h4>Visión preventiva</h4>
+          <p>El problema legal más costoso es el que no viste venir. Nosotros lo vemos antes y te ayudamos a evitarlo — no solo a resolverlo.</p>
+        </div>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">🤝</div>
+        <div class="dif-text">
+          <h4>Pensamos como aliados, no como proveedores</h4>
+          <p>Nos importa que tu negocio crezca. Por eso miramos más allá del trámite y nos involucramos en el objetivo real.</p>
+        </div>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">⚡</div>
+        <div class="dif-text">
+          <h4>Experiencia con negocios reales</h4>
+          <p>Hemos acompañado marcas, startups, negocios digitales y proyectos creativos. Entendemos el mundo en el que operas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="section section-alt">
+  <div class="test-header">
+    <div>
+      <div class="eyebrow">Lo que dicen</div>
+      <h2>Clientes que<br>confían en <em>Vética</em></h2>
+    </div>
+    <a href="#">Ver todos los testimonios →</a>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote">"Nos explicaron todo sin enredos. Sentimos que de verdad entienden cómo funciona un negocio — no solo cómo funciona la ley."</div>
+      <div class="test-author">
+        <div class="test-avatar">LR</div>
+        <div>
+          <div class="test-name">Laura R.</div>
+          <div class="test-role">Founder, marca de moda</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote">"El proceso de registro de marca fue claro de principio a fin. Nos mantuvieron informados en cada paso. Recomendadas sin dudar."</div>
+      <div class="test-author">
+        <div class="test-avatar">CM</div>
+        <div>
+          <div class="test-name">Carlos M.</div>
+          <div class="test-role">CEO, startup digital</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote">"Compramos nuestro apartamento con total tranquilidad gracias a Vética. Revisaron todo con cuidado y nos explicaron cada detalle."</div>
+      <div class="test-author">
+        <div class="test-avatar">AP</div>
+        <div>
+          <div class="test-name">Andrés P.</div>
+          <div class="test-role">Cliente, compraventa inmueble</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG PREVIEW -->
+<section class="section">
+  <div class="blog-header">
+    <div>
+      <div class="eyebrow">Recursos y blog</div>
+      <h2>Legal explicado<br>para personas reales</h2>
+    </div>
+    <a href="#">Ver todos los artículos →</a>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-img blog-img-main lila-bg">
+        <div class="blog-img-icon">🛡️</div>
+        <div class="blog-img-label">Marcas</div>
+      </div>
+      <div class="blog-body">
+        <h4>5 errores al registrar tu marca en Colombia (y cómo evitarlos)</h4>
+        <p>Registrar una marca parece sencillo, pero hay decisiones que pueden costarte años de trabajo. Aquí los errores más comunes.</p>
+        <div class="blog-meta">5 min de lectura · Propiedad intelectual</div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img lima-bg">
+        <div class="blog-img-icon">📄</div>
+        <div class="blog-img-label lima">Contratos</div>
+      </div>
+      <div class="blog-body">
+        <h4>Qué revisar antes de firmar la promesa de compraventa</h4>
+        <p>Antes de comprometerte, hay siete cosas que deben estar en orden. Te las explicamos sin lenguaje notarial.</p>
+        <div class="blog-meta">4 min de lectura · Inmuebles</div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img crema-bg">
+        <div class="blog-img-icon">🚀</div>
+        <div class="blog-img-label orange">Startup</div>
+      </div>
+      <div class="blog-body">
+        <h4>¿SAS o SA? Cómo elegir la estructura correcta para tu negocio</h4>
+        <p>La decisión de qué tipo de empresa constituir tiene consecuencias reales. Aquí una guía directa para elegir bien.</p>
+        <div class="blog-meta">6 min de lectura · Corporativo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="cta-left">
+    <div class="eyebrow" style="color:rgba(255,255,255,0.3);">¿Lista para empezar?</div>
+    <h2>Toma decisiones<br>legales con<br><em>seguridad.</em></h2>
+    <p>La primera conversación es sin costo. Cuéntanos qué necesitas y te decimos, con honestidad, si podemos ayudarte y cómo.</p>
+  </div>
+  <div class="cta-right">
+    <div class="cta-btn-row">
+      <div class="btn-lima-lg">Agenda una asesoría</div>
+      <div class="btn-ghost-lg">Haz el test legal →</div>
+    </div>
+    <div class="cta-garantias">
+      <div class="garantia">Sin compromisos</div>
+      <div class="garantia">Respuesta en 24 horas</div>
+      <div class="garantia">Sin lenguaje jurídico</div>
+    </div>
+    <div style="margin-top:32px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:24px;">
+      <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:rgba(255,255,255,0.3); margin-bottom:12px;">O escríbenos directo</div>
+      <div style="font-size:15px; color:rgba(255,255,255,0.7); margin-bottom:8px;">📱 WhatsApp — respuesta rápida</div>
+      <div style="font-size:15px; color:rgba(255,255,255,0.7);">✉️ hola@vetica.co</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo" style="width:160px;height:46px;margin-bottom:12px;"><svg width="100%" height="100%" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="100 255 530 210"><defs><style>.ldark-1{fill:#e6ff82;}.ldark-1,.ldark-2{stroke-width:0px;}.ldark-2{fill:#002612;}</style></defs><path class="ldark-1" d="M219.87,274.13l13.39-16.13h-13.73l-9.27,16.13h9.61ZM254.21,388.45h-64.03v-41.2h57.16v-12.02h-57.16v-41.2h62.31v-12.02h-77.07v118.44h78.79v-12.02Z"/><path class="ldark-1" d="M364.06,294.05v-12.02h-99.22v12.02h42.22v106.42h14.76v-106.42h42.23Z"/><path class="ldark-1" d="M395.99,400.47v-118.44h-14.76v118.44h14.76Z"/><path class="ldark-1" d="M473.41,279.63c-33.65,0-55.96,26.09-55.96,62.14s19.22,61.11,53.73,61.11c31.24,0,47.2-18.71,49.44-40.17l.17-1.72h-14.76l-.34,1.72c-3.43,16.99-13.9,28.5-33.64,28.5-23.35,0-38.11-20.94-38.11-50.12s14.93-49.78,39.14-49.78c19.74,0,30.21,11.5,33.64,28.5l.34,1.72h14.76l-.17-1.72c-2.4-23.17-18.2-40.17-48.23-40.17Z"/><path class="ldark-1" d="M163.23,281.24h-12.23l-11.01,108.12h-12.54l-11.01-108.12h-12.23l12.23,120.36h34.56l12.23-120.36Z"/><path class="ldark-1" d="M590.75,400.99l-12.23-120.36h-34.56l-12.23,120.36h12.23l4.43-43.89h25.54l4.59,43.89h12.23ZM549.61,344.87l5.35-52h12.54l5.2,52h-23.09Z"/><path class="ldark-1" d="M114.31,441.66v-20h12.38v1.97h-9.97v6.98h9.12v1.94h-9.12v7.15h9.97v1.97h-12.38Z"/><path class="ldark-1" d="M135.72,442c-1.7,0-3.11-.43-4.24-1.28-1.12-.86-1.78-2.02-1.97-3.49h2.46c.15.74.54,1.39,1.18,1.93.64.55,1.5.82,2.6.82,1.01,0,1.75-.21,2.22-.65.48-.43.71-.94.71-1.53,0-.86-.31-1.43-.93-1.71-.62-.29-1.49-.54-2.61-.77-.76-.15-1.52-.37-2.28-.66-.76-.29-1.4-.7-1.92-1.22-.51-.53-.77-1.22-.77-2.07,0-1.24.46-2.26,1.39-3.04.92-.79,2.18-1.19,3.75-1.19s2.74.38,3.71,1.13c.96.75,1.52,1.82,1.67,3.21h-2.38c-.1-.72-.41-1.29-.93-1.7-.52-.41-1.22-.62-2.1-.62s-1.52.19-1.99.55c-.46.36-.69.84-.69,1.43s.3,1.02.89,1.34c.6.32,1.42.6,2.45.83.87.19,1.7.43,2.49.7.79.27,1.44.68,1.95,1.23.51.55.76,1.33.76,2.36.02,1.28-.46,2.34-1.44,3.17-.98.82-2.31,1.24-3.98,1.24Z"/><path class="ldark-1" d="M150.18,441.66c-1.3,0-2.32-.31-3.06-.94s-1.11-1.76-1.11-3.4v-7.8h-2.46v-2.02h2.46l.31-3.4h2.08v3.4h4.17v2.02h-4.17v7.8c0,.89.18,1.5.54,1.82.36.32,1,.48,1.92.48h1.48v2.05h-2.17Z"/><path class="ldark-1" d="M160.8,442c-1.67,0-3.01-.51-4-1.53-.99-1.02-1.48-2.59-1.48-4.7v-8.29h2.41v8.03c0,2.95,1.21,4.43,3.63,4.43,1.24,0,2.26-.44,3.07-1.33.81-.89,1.22-2.15,1.22-3.78v-7.35h2.4v14.17h-2.17l-.17-2.55c-.44.9-1.1,1.61-1.97,2.12-.86.51-1.84.77-2.93.77Z"/><path class="ldark-1" d="M178.41,442c-1.41,0-2.65-.32-3.71-.97-1.05-.65-1.87-1.53-2.45-2.65-.58-1.13-.87-2.41-.87-3.83s.29-2.7.88-3.82c.59-1.11,1.42-1.99,2.46-2.62,1.05-.64,2.28-.96,3.72-.96,1.16,0,2.19.24,3.08.71.9.48,1.6,1.15,2.09,2.01v-8.77h2.4v20.57h-2.17l-.23-2.34c-.46.68-1.12,1.3-1.98,1.85-.86.55-1.93.83-3.22.83ZM178.66,439.92c.95,0,1.79-.22,2.53-.67.73-.45,1.3-1.07,1.71-1.87.41-.8.62-1.73.62-2.79s-.21-2.01-.62-2.8c-.41-.8-.98-1.42-1.71-1.87-.74-.45-1.58-.67-2.53-.67s-1.77.23-2.5.67c-.74.45-1.31,1.07-1.72,1.87-.41.8-.61,1.73-.61,2.8s.2,2,.61,2.79c.41.8.98,1.42,1.72,1.87.73.45,1.57.67,2.5.67Z"/><path class="ldark-1" d="M191.38,424.34c-.48,0-.87-.15-1.19-.47-.32-.32-.48-.71-.48-1.19s.16-.84.48-1.14c.32-.3.71-.46,1.19-.46s.85.15,1.17.46.48.68.48,1.14-.16.87-.48,1.19c-.32.31-.71.47-1.17.47ZM190.17,441.66v-14.17h2.41v14.17h-2.41Z"/><path class="ldark-1" d="M203.21,442c-1.34,0-2.54-.3-3.6-.91s-1.91-1.47-2.53-2.59c-.62-1.11-.93-2.42-.93-3.93s.31-2.82.94-3.94c.63-1.11,1.49-1.98,2.56-2.59,1.08-.61,2.28-.91,3.62-.91s2.53.3,3.59.91c1.07.61,1.91,1.47,2.53,2.59.62,1.12.93,2.43.93,3.94s-.31,2.81-.94,3.93c-.63,1.12-1.48,1.98-2.56,2.59-1.08.61-2.28.91-3.61.91ZM203.21,439.95c.82,0,1.58-.2,2.28-.6.7-.4,1.27-1.01,1.71-1.81.44-.8.67-1.79.67-2.97s-.22-2.18-.65-2.98c-.43-.8-1-1.4-1.7-1.8-.7-.4-1.45-.61-2.25-.61s-1.58.2-2.29.61c-.7.4-1.27,1-1.71,1.8s-.66,1.79-.66,2.98.22,2.17.66,2.97,1,1.4,1.7,1.81c.7.4,1.44.6,2.24.6Z"/><path class="ldark-1" d="M498.45,442c-1.81,0-3.23-.5-4.26-1.51-1.03-1.01-1.54-2.41-1.54-4.2h2.43c0,1.01.25,1.86.74,2.55.49.68,1.36,1.03,2.6,1.03s2.04-.33,2.5-1c.47-.67.7-1.5.7-2.49v-14.72h2.41v14.72c0,1.77-.49,3.15-1.47,4.14-.98.99-2.35,1.48-4.11,1.48Z"/><path class="ldark-1" d="M513.28,442c-1.67,0-3.01-.51-4-1.53-.99-1.02-1.48-2.59-1.48-4.7v-8.29h2.41v8.03c0,2.95,1.21,4.43,3.63,4.43,1.24,0,2.26-.44,3.07-1.33.81-.89,1.22-2.15,1.22-3.78v-7.35h2.4v14.17h-2.17l-.17-2.55c-.44.9-1.1,1.61-1.97,2.12-.86.51-1.84.77-2.93.77Z"/><path class="ldark-1" d="M524.45,441.66v-14.17h2.18l.2,2.72c.44-.94,1.1-1.68,2-2.23.9-.55,2.01-.83,3.32-.83v2.51h-.66c-.84,0-1.61.15-2.32.45-.7.3-1.26.8-1.68,1.5s-.63,1.68-.63,2.92v7.14h-2.41Z"/><path class="ldark-1" d="M534.82,441.66v-14.17h2.41v14.17h-2.41ZM535.36,426.32v-1.81l6-3.62v2.08l-6,3.35Z"/><path class="ldark-1" d="M547.6,442c-1.41,0-2.65-.32-3.71-.97-1.05-.65-1.87-1.53-2.45-2.65-.58-1.13-.87-2.41-.87-3.83s.29-2.7.88-3.82c.59-1.11,1.42-1.99,2.46-2.62,1.05-.64,2.28-.96,3.72-.96,1.16,0,2.19.24,3.08.71.9.48,1.6,1.15,2.09,2.01v-8.77h2.4v20.57h-2.17l-.23-2.34c-.46.68-1.12,1.3-1.98,1.85-.86.55-1.93.83-3.22.83ZM547.86,439.92c.95,0,1.79-.22,2.53-.67.73-.45,1.3-1.07,1.71-1.87.41-.8.62-1.73.62-2.79s-.21-2.01-.62-2.8c-.41-.8-.98-1.42-1.71-1.87-.74-.45-1.58-.67-2.53-.67s-1.77.23-2.5.67c-.74.45-1.31,1.07-1.72,1.87-.41.8-.61,1.73-.61,2.8s.2,2,.61,2.79c.41.8.98,1.42,1.72,1.87.73.45,1.57.67,2.5.67Z"/><path class="ldark-1" d="M560.58,424.34c-.48,0-.87-.15-1.19-.47-.32-.32-.48-.71-.48-1.19s.16-.84.48-1.14c.32-.3.71-.46,1.19-.46s.85.15,1.17.46.48.68.48,1.14-.16.87-.48,1.19c-.32.31-.71.47-1.17.47ZM559.37,441.66v-14.17h2.41v14.17h-2.41Z"/><path class="ldark-1" d="M572.46,442c-1.36,0-2.57-.31-3.65-.92-1.07-.62-1.92-1.49-2.54-2.6-.62-1.11-.93-2.41-.93-3.9s.31-2.79.93-3.91c.62-1.11,1.47-1.98,2.54-2.6,1.08-.62,2.29-.93,3.65-.93,1.67,0,3.08.44,4.24,1.32,1.15.87,1.88,2.04,2.19,3.51h-2.45c-.19-.87-.66-1.55-1.41-2.04-.74-.49-1.61-.73-2.6-.73-.8,0-1.55.2-2.26.61-.7.4-1.27,1-1.71,1.8s-.66,1.79-.66,2.98.22,2.17.66,2.97,1.01,1.4,1.71,1.82c.71.41,1.46.62,2.26.62.99,0,1.85-.24,2.6-.73.75-.49,1.22-1.18,1.41-2.07h2.45c-.29,1.43-1.01,2.6-2.18,3.49-1.16.89-2.58,1.34-4.25,1.34Z"/><path class="ldark-1" d="M588.69,442c-1.34,0-2.54-.3-3.6-.91s-1.91-1.47-2.53-2.59c-.62-1.11-.93-2.42-.93-3.93s.31-2.82.94-3.94c.63-1.11,1.49-1.98,2.56-2.59,1.08-.61,2.28-.91,3.62-.91s2.53.3,3.59.91c1.07.61,1.91,1.47,2.53,2.59.62,1.12.93,2.43.93,3.94s-.31,2.81-.94,3.93c-.63,1.12-1.48,1.98-2.56,2.59-1.08.61-2.28.91-3.61.91ZM588.69,439.95c.82,0,1.58-.2,2.28-.6.7-.4,1.27-1.01,1.71-1.81.44-.8.67-1.79.67-2.97s-.22-2.18-.65-2.98c-.43-.8-1-1.4-1.7-1.8-.7-.4-1.45-.61-2.25-.61s-1.58.2-2.29.61c-.7.4-1.27,1-1.71,1.8s-.66,1.79-.66,2.98.22,2.17.66,2.97,1,1.4,1.7,1.81c.7.4,1.44.6,2.24.6Z"/></svg></div>
+      <p class="footer-desc">Firma legal boutique. Acompañamos empresas, marcas y personas en sus decisiones jurídicas más importantes — con claridad y estrategia.</p>
+      <div class="footer-social">
+        <div class="social-btn">in</div>
+        <div class="social-btn">ig</div>
+        <div class="social-btn">wa</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Servicios</h5>
+      <a href="#">Propiedad intelectual</a>
+      <a href="#">Derecho corporativo</a>
+      <a href="#">Contratos y patrimonio</a>
+      <a href="#">Negocios digitales</a>
+      <a href="#">Acompañamiento</a>
+    </div>
+    <div class="footer-col">
+      <h5>Firma</h5>
+      <a href="#">Nosotros</a>
+      <a href="#">Cómo trabajamos</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <a href="#">Agenda una asesoría</a>
+      <a href="#">Test legal</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">hola@vetica.co</a>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <a href="#">Política de privacidad</a>
+      <a href="#">Términos y condiciones</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Vética Jurídica. Todos los derechos reservados.</span>
+    <span>Bogotá, Colombia</span>
+  </div>
+</footer>
+
+</body>
+</html>
